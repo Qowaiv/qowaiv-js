@@ -325,6 +325,7 @@ describe('Email address', () => {
     describe('Returns domain', () => {
         test.each([
             ['info@qowaiv.org', 'qowaiv.org'],
+            ['"very.(),:;<>[]\\".VERY.\\"very@\\\\ \\"very\\".unusual"@qowaiv.org', 'qowaiv.org'],
             ['info@[192.0.2.1]', '192.0.2.1'],
         ])('domain(%s) = %s', (s, expected) => {
             const svo = EmailAddress.parse(s);

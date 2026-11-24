@@ -245,9 +245,7 @@ export class EmailAddress implements Equatable, JsonStringifyable {
      */
     public get domain(): string {
         const at = this.#value.lastIndexOf('@');
-        const domain = at >= 0
-            ? this.#value.slice(at + 1)
-            : '';
+        const domain = this.#value.slice(at + 1);
         if (this.isIPBased && domain.startsWith('[') && domain.endsWith(']')){
             return domain.slice(1, -1)
         }
