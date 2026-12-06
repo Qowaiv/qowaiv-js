@@ -241,6 +241,26 @@ export class EmailAddress implements Equatable, JsonStringifyable {
     }
 
     /**
+     * The domain of the email address.
+     */
+    public get domain(): string {
+        const at = this.#value.lastIndexOf('@');
+        const domain = this.#value.slice(at + 1);
+        if (this.isIPBased && domain.startsWith('[') && domain.endsWith(']')){
+            return domain.slice(1, -1)
+        }
+        return domain;
+    }
+
+    /**
+     * Indicates if the email address has a single label domain.
+     */
+    public get hasSingleLabelDomain(): boolean {
+        const domain = this.domain;
+        return domain.length > 0 && !domain.includes('.') && !domain.endsWith(']');
+    }
+
+    /**
      * Indicates if the email address is IP-based.
      */
     public get isIPBased(): boolean {

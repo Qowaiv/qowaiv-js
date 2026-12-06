@@ -300,7 +300,7 @@ describe('Email address', () => {
             'ipv4.addr@[123.1.7(some comment)2.10]',
             'ipv4.addr@123.1.7(some comment)2.10',
         ])
-        ('%s supports commnets', (s) =>{
+        ('%s supports comments', (s) =>{
             const svo = EmailAddress.parse(s);
             expect(svo?.toString()).toBe('ipv4.addr@[123.1.72.10]');
         });
@@ -314,12 +314,36 @@ describe('Email address', () => {
             'valid.ipv6.addr@[IPv6:fe80::230:48ff:fe33:bc33]',
             'valid.ipv6.addr@[IPv6:fe80:0000:0000:0000:0202:b3ff:fe1e:8329]',
             'valid.ipv6v4.addr@[IPv6:aaaa:aaaa:aaaa:aaaa:aaaa:aaaa:127.0.0.1]',
-            'valid.ipv6.without-brackets@[2607:f0d0:1002:51::4]',
+            'valid.ipv6.with-brackets@[2607:f0d0:1002:51::4]',
             'valid.ipv6.without-brackets@2607:f0d0:1002:51::4',
         ])
             ('%s supports IPv6', (s) => {
 
             });
+    });
+
+    describe('Returns domain', () => {
+        test.each([
+            ['info@qowaiv.org', 'qowaiv.org'],
+            ['"very.(),:;<>[]\\".VERY.\\"very@\\\\ \\"very\\".unusual"@qowaiv.org', 'qowaiv.org'],
+            ['info@[192.0.2.1]', '192.0.2.1'],
+        ])('domain(%s) = %s', (s, expected) => {
+            const svo = EmailAddress.parse(s);
+            expect(svo?.domain).toBe(expected);
+        });
+    });
+
+    describe('Has single label domain', () => {
+        test.each([
+            ['info@localhost', true],
+            ['info.qowaiv@localhost', true],
+            ['info@qowaiv.org', false],
+            ['info@sub.qowaiv.org', false],
+            ['info@[192.0.2.1]', false],
+        ])('hasSingleLabelDomain(%s) = %s', (s, expected) => {
+            const svo = EmailAddress.parse(s);
+            expect(svo?.hasSingleLabelDomain).toBe(expected);
+        });
     });
 
     test.each([
