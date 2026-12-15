@@ -1,5 +1,5 @@
 import { describe, expect, it, test } from 'vitest';
-import { DateOnly } from '../src';
+import { DateOnly, Unparsable } from '../src';
 import { Rnd } from './_rnd';
 
 describe('Date-time', () => {
@@ -55,14 +55,15 @@ describe('Date-only', () => {
     describe('parse', () => {
 
         test.each([
+            'not a date',
             ' ',
             '\t',
             '',
             null,
             undefined,
             ])('parses %s as undefined', (s) => {
-                const svo = DateOnly.parse(s!);
-                expect(svo).toBeUndefined();
+                const unparsable = DateOnly.tryParse(s);
+                expect(unparsable).toBeInstanceOf(Unparsable);
             });
 
         it('throws for invalid input', () => {
