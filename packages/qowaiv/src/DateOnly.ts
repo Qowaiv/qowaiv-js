@@ -205,7 +205,7 @@ export class DateOnly implements Equatable, Localizable<DateOnlyFormat>, JsonStr
      * @param {string} s A string containing date to convert.
      * @returns {DateOnly} A GUID if valid, otherwise throws.
      */
-    public static parse(s: string | null | undefined): DateOnly | undefined {
+    public static parse(s: string | null | undefined): DateOnly {
         const svo = DateOnly.tryParse(s);
 
         if (svo instanceof (Unparsable)) {
@@ -219,23 +219,24 @@ export class DateOnly implements Equatable, Localizable<DateOnlyFormat>, JsonStr
      * @param {string} s A string containing GUID to convert.
      * @returns {DateOnly} A date if valid, otherwise unparsable.
      */
-    public static tryParse(s: string | null | undefined): DateOnly | Unparsable | undefined {
-        if (Svo.isEmpty(s)) {
-            return undefined;
-        }
-        try {
-            const str = s!.trim();
+    public static tryParse(s: string | null | undefined): DateOnly | Unparsable {
+        
+        if (s) {
+            const str = s.trim();
             const match = str.match(/^(\d{1,4})-(1[0-2]|0?\d)-(3[01]|[0-2]?\d)$/);
+            
             if (match?.length === 4) {
                 return new DateOnly(Number.parseInt(match[1]),Number.parseInt(match[2]), Number.parseInt(match[3]));
             }
-
-            const date = new Date(Date.parse(str));
-            if (Number.isFinite(date.getTime())) {
-                return new DateOnly(date.getUTCFullYear(), date.getUTCMonth() +1, date.getUTCDate());
+            
+            try {
+                const date = new Date(Date.parse(str));
+                if (Number.isFinite(date.getTime())) {
+                    return new DateOnly(date.getUTCFullYear(), date.getUTCMonth() +1, date.getUTCDate());
+                }
             }
+            catch { /* fall trough */}
         }
-        catch { /* fall trough */}
         return new Unparsable("Not a valid date", s);
     }
 
