@@ -205,7 +205,7 @@ export class DateOnly implements Equatable, Localizable<DateOnlyFormat>, JsonStr
      * @param {string} s A string containing date to convert.
      * @returns {DateOnly} A GUID if valid, otherwise throws.
      */
-    public static parse(s: string | null | undefined): DateOnly | undefined {
+    public static parse(s: string | null | undefined): DateOnly {
         const svo = DateOnly.tryParse(s);
 
         if (svo instanceof (Unparsable)) {
