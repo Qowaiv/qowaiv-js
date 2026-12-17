@@ -10,7 +10,7 @@ describe('Email address', () => {
         null,
         undefined,
     ])('parses %s as undefined', (s) => {
-        const svo = EmailAddress.parse(s!);
+        const svo = EmailAddress.parse(s);
         expect(svo).toBeUndefined();
     });
 
@@ -81,6 +81,18 @@ describe('Email address', () => {
             const svo = EmailAddress.tryParse('❤️@qowaiv.org');
             expect(svo?.toString()).toBe('❤️@qowaiv.org');
         })
+
+         test.each([
+            '" "',
+            '"info@qowaiv.org"',
+            '"i n f o"',
+            '❤️',
+            'local.part',
+        ])
+            ('Local part %s can be queried', (s) => {
+                const svo = EmailAddress.parse(s+'@qowaiv.org');
+                expect(svo?.local).toBe(s);
+            });
     });
 
     describe('domain part', () => {
@@ -152,6 +164,18 @@ describe('Email address', () => {
             const svo = EmailAddress.parse('info@one-two-three-4-5-qowaiv.org');
             expect(svo?.toString()).toBe('info@one-two-three-4-5-qowaiv.org');
         });
+
+        test.each([
+            '" "',
+            '"info@qowaiv.org"',
+            '"i n f o"',
+            '❤️',
+            'local.part',
+        ])
+            ('domain part %s can be queried', (s) => {
+                const svo = EmailAddress.parse(s+'@qowaiv.org');
+                expect(svo?.domain).toBe('qowaiv.org');
+            });
     });
 
     describe('display name', () => {
@@ -290,10 +314,10 @@ describe('Email address', () => {
         it('indicates an email address to be IP-based', () => {
 
             const ip = EmailAddress.parse('valid.ipv4.addr@123.001.072.10');
-            expect(ip!.isIPBased).toBe(true);
+            expect(ip?.isIPBased).toBe(true);
 
             const non = EmailAddress.parse('info@qowaiv.org');
-            expect(non!.isIPBased).toBe(false);
+            expect(non?.isIPBased).toBe(false);
         });
 
         test.each([
@@ -318,7 +342,9 @@ describe('Email address', () => {
             'valid.ipv6.without-brackets@2607:f0d0:1002:51::4',
         ])
             ('%s supports IPv6', (s) => {
-
+                const svo = EmailAddress.tryParse(s);
+                // TODO IPV6 is not supported
+                // expect(svo).toBeInstanceOf(EmailAddress);
             });
     });
 
