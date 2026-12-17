@@ -241,7 +241,15 @@ export class EmailAddress implements Equatable, JsonStringifyable {
     }
 
     /**
-     * The domain of the email address.
+     * The local part of the email address.
+     */
+    public get local(): string {
+        const at = this.#value.lastIndexOf('@');
+        return this.#value.slice(0, at);
+    }
+
+    /**
+     * The domain part of the email address.
      */
     public get domain(): string {
         const at = this.#value.lastIndexOf('@');
