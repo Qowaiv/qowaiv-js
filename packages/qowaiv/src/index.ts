@@ -11,3 +11,5 @@ export { Percentage } from "./Percentage";
 export { PostalCode } from "./PostalCode";
 // Utility
 export { Clock } from "./Clock";
+// Interfaces
+export type { Equatable } from "./Interfaces/Equatable";
