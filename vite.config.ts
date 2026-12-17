@@ -1,9 +1,8 @@
-// Configure Vitest (https://vitest.dev/config)
-
-import { defineConfig } from 'vitest/config'
+import { fileURLToPath } from 'node:url';
+import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
     test: {
-        globals: false,
+        setupFiles: [fileURLToPath(new URL('vitest.setup.ts', import.meta.url))],
     },
-})
+});

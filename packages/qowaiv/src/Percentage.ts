@@ -60,8 +60,8 @@ export class Percentage implements Equatable, Localizable<PercentageFormatOption
     public round(d?: number): Percentage {
 
         const f = Math.pow(10, (d ?? 0) + 2);
-        const val = Math.round(this.#value / f) * f;
-        return new Percentage(val);
+        const r = Math.round(this.#value * f);
+        return new Percentage(r / f);
     }
 
     /** 
@@ -95,7 +95,8 @@ export class Percentage implements Equatable, Localizable<PercentageFormatOption
      */
     public equals(other: unknown): boolean {
         return other instanceof (Percentage)
-            && other.#value === this.#value;
+            && Math.abs(other.#value - this.#value) < Number.EPSILON;
+
     }
 
     /**
