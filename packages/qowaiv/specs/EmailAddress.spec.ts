@@ -173,7 +173,7 @@ describe('Email address', () => {
             'local.part',
         ])
             ('domain part %s can be queried', (s) => {
-                const svo = EmailAddress.parse(s+'@qowaiv.org');
+                const svo = EmailAddress.parse(s + '@qowaiv.org');
                 expect(svo?.domain).toBe('qowaiv.org');
             });
     });
