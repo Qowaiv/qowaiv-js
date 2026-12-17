@@ -90,7 +90,7 @@ describe('Email address', () => {
             'local.part',
         ])
             ('Local part %s can be queried', (s) => {
-                const svo = EmailAddress.parse(s+'@qowaiv.org');
+                const svo = EmailAddress.parse(s + '@qowaiv.org');
                 expect(svo?.local).toBe(s);
             });
     });
