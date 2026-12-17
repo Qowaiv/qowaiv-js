@@ -17,7 +17,7 @@ describe('Percentage validation', () => {
 
     it('parses a valid percentage into a Percentage', () => {
         const rate = expectValid(definition().safeParse({ rate: '12.5%' }), Percentage, 'rate');
-        expect(rate.toString()).toBe('12,5%');
+        expect(rate.equals(Percentage.new(12.5))).toBe(true);
     });
 
     it('is valid when optional', () => {

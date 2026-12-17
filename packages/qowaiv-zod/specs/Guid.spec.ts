@@ -22,7 +22,7 @@ describe('GUID validation', () => {
         });
 
         const guid = expectValid(result, Guid, 'guid');
-        expect(guid).toBe(Guid.parse('85EF8F9C-CDF4-48C8-9512-A4A30E38B1FA'));
+        expect(guid.equals(Guid.parse('85EF8F9C-CDF4-48C8-9512-A4A30E38B1FA'))).toBe(true);
     });
 
     it('is valid when optional', () => {
