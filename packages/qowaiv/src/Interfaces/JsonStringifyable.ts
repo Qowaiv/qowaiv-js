@@ -6,5 +6,5 @@ export interface JsonStringifyable {
     /** 
      * @returns a JSON representation of the object.
      */
-    toJSON(): any;
+    toJSON(): string | number;
 }
