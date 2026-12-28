@@ -47,5 +47,5 @@ export function isQowaivIssue(issue: unknown): issue is QowaivIssue {
     if (typeof candidate.params !== 'object' || candidate.params === null) return false;
 
     const code = (candidate.params as Record<string, unknown>).qowaiv;
-    return typeof code === 'string' && code in QowaivMessages;
+    return typeof code === 'string' && Object.keys(QowaivMessages).includes(code);
 }
