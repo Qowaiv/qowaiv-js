@@ -28,7 +28,7 @@
     "@qowaiv/qowaiv": "^0.1.0"
   },
   "peerDependencies": {
-    "zod": "^4.0.0"
+    "zod": "^4.1.1"
   },
   "devDependencies": {
     "typescript": "^5.7.3",
