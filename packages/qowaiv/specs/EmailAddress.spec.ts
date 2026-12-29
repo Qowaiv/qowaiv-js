@@ -343,9 +343,14 @@ describe('Email address', () => {
         ])
             ('%s supports IPv6', (s) => {
                 const svo = EmailAddress.tryParse(s);
-                // TODO IPV6 is not supported
-                // expect(svo).toBeInstanceOf(EmailAddress);
+                expect(svo).toBeInstanceOf(EmailAddress);
             });
+
+        it('normalizes an IPv6 domain without brackets', () => {
+            const svo = EmailAddress.parse('info@2001:DB8::1');
+            expect(svo?.toString()).toBe('info@[IPv6:2001:db8::1]');
+            expect(svo?.isIPBased).toBe(true);
+        });
     });
 
     describe('Returns domain', () => {
@@ -366,6 +371,7 @@ describe('Email address', () => {
             ['info@qowaiv.org', false],
             ['info@sub.qowaiv.org', false],
             ['info@[192.0.2.1]', false],
+            ['info@[IPv6:2001:db8::1]', false],
         ])('hasSingleLabelDomain(%s) = %s', (s, expected) => {
             const svo = EmailAddress.parse(s);
             expect(svo?.hasSingleLabelDomain).toBe(expected);
@@ -465,6 +471,12 @@ describe('Email address', () => {
         'another-invalid-ip@127.0.0.256',
         'invalid-ip@127.0.0.1.26',
         'ipv4.with.ipv6prefix.addr@[IPv6:123.1.72.10]',
+        'info@[IPv6:2001::db8::1]',
+        'info@[IPv6:12345::1]',
+        'info@[IPv6:1:2:3:4:5:6:7]',
+        'info@[IPv6:1:2:3:4:5:6:7:8:9]',
+        'info@[IPv6:::ffff:192.0.2.256]',
+        'info@[2001:db8::1]:25',
         'ab@988.120.150.10',
         'ab@120.256.256.120',
         'ab@120.25.1111.120',
