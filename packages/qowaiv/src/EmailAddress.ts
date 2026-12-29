@@ -37,14 +37,17 @@ class Is {
     }
 
     public static ipV6(domain: string): string | undefined {
-        domain = domain.toLowerCase();
-        domain = domain.startsWith('ivp6:')
-            ? domain.slice(5)
-            : domain;
+        domain = domain.toLowerCase().replace(/^ipv6:/, '');
+        if (!domain.includes(':') || !/^[a-f0-9:.]+$/.test(domain)) return undefined;
 
-        return /^(?:[a-f0-9]{1,4}:){7}[a-f0-9]{1,4}$/.test(domain)
-            ? `[IPv6:${domain}]`
-            : undefined;
+        // A bracketed URL host must be an IPv6 address. Keep the original grouping.
+        try {
+            new URL(`http://[${domain}]/`);
+            return `[IPv6:${domain}]`;
+        }
+        catch {
+            return undefined;
+        }
     }
 }
 
@@ -265,7 +268,7 @@ export class EmailAddress implements Equatable, JsonStringifyable {
      */
     public get hasSingleLabelDomain(): boolean {
         const domain = this.domain;
-        return domain.length > 0 && !domain.includes('.') && !domain.endsWith(']');
+        return domain.length > 0 && !domain.includes('.') && !this.isIPBased;
     }
 
     /**
