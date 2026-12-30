@@ -60,6 +60,11 @@ describe('Percentage', () => {
         expect(svo.format('en')).toBe("31.416%");
     });
 
+    it('convert to JSON as percentage string', () =>{
+        const svo = percent(31.41592653589793);
+        expect(svo.toJSON()).toBe("31.41592653589793%");
+    });
+
     test.each([
         '3.25',
         '3.250',

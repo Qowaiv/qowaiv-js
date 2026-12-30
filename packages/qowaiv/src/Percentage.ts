@@ -87,7 +87,7 @@ export class Percentage implements Equatable, Localizable<PercentageFormatOption
      * @returns a JSON representation of the percentage.
      */
     public toJSON(): string {
-        return this.toString();
+        return`${(this.#value / Percentage.#Factor).toString()}%`;
     }
 
     /**
