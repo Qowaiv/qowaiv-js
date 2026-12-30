@@ -1,45 +1,30 @@
-﻿import { describe, expect, it } from "vitest";
-import { z, ZodError } from 'zod/v3';
+﻿import { InternationalBankAccountNumber } from '@qowaiv/qowaiv';
+import { describe, expect, it } from 'vitest';
+import { z, ZodError } from 'zod';
 import { q } from '../src';
-import { isQowaivIssue, QowaivIssue } from '../src/QowaivError';
+import { QowaivIssueCode } from '../src/QowaivError';
+import { expectQowaivIssue, expectValid } from './_helpers';
 
-describe('Iban validation', () => {
-    it('is invalid', () => {
-        const definition = z.object({
-            iban: q.iban()
-        });
-        const result = definition.safeParse({
-            iban: 'invalid',
-        });
+describe('IBAN validation', () => {
+    const definition = () => z.object({ iban: q.iban() });
+
+    it('reports an invalid IBAN', () => {
+        const result = definition().safeParse({ iban: 'invalid' });
 
         expect(result.success).toBe(false);
         expect(result.error).toBeInstanceOf(ZodError);
-        expect(result.error?.issues.length).toBe(1);
-
-        const issue = result.error?.issues[0]! as QowaivIssue;
-        expect(isQowaivIssue(issue)).toBe(true);
-        expect(issue.params.qowaiv).toBe('invalid_iban');
+        expectQowaivIssue(result, QowaivIssueCode.invalidIban);
     });
 
-    it('is valid', () => {
-        const definition = z.object({
-            iban: q.iban()
-        });
-        const result = definition.safeParse({
-            iban: 'NL02ABNA0123456789',
-        });
-
-        expect(result.success).toBe(true);
-        expect(result.error).toBeUndefined();
+    it('parses a valid IBAN into an InternationalBankAccountNumber', () => {
+        const result = definition().safeParse({ iban: 'NL02ABNA0123456789' });
+        expect(expectValid(result, InternationalBankAccountNumber, 'iban').toString()).toBe(
+            'NL02ABNA0123456789',
+        );
     });
-    
-    it('is valid if optional', () => {
-        const definition = z.object({
-            iban: q.iban().optional()
-        });
-        const result = definition.safeParse({
-            iban: undefined,
-        });
+
+    it('is valid when optional', () => {
+        const result = z.object({ iban: q.iban().optional() }).safeParse({ iban: undefined });
 
         expect(result.success).toBe(true);
         expect(result.error).toBeUndefined();
