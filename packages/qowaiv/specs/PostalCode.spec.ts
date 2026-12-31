@@ -33,9 +33,22 @@ describe('PostalCode', () => {
         expect(postalCode!.format('NL')).toBe('123456');
     });
 
+    test.each([
+        ['NL', true],
+        ['BE', true],
+        ['AE', false],
+        ['ZZ', false],
+        ['nl', false],
+        [' NL ', false],
+        ['', false],
+    ] as const)('reports whether validation is supported for "%s"', (country, supported) => {
+        expect(PostalCode.supportsCountry(country)).toBe(supported);
+    });
+
     it('validates a postal code for a specific country', () => {
         const postalCode = PostalCode.parse('AD700');
         expect(postalCode!.isValid('AD')).toBe(true);
+        expect(PostalCode.supportsCountry('US')).toBe(true);
         expect(postalCode!.isValid('US')).toBe(false);
     });
 

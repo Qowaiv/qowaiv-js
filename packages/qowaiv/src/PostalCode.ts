@@ -96,6 +96,14 @@ export class PostalCode implements Equatable, Formattable<string>, JsonStringify
     }
 
     /**
+     * Returns true if this library has a postal code validation rule for the country.
+     * @param country The uppercase two-letter country code used by isValid.
+     */
+    public static supportsCountry(country: string): boolean {
+        return PostalCode.#Infos.has(country);
+    }
+
+    /**
      * Creates a postal code from a JSON token.
      * @param {string | null | undefined} token A JSON token representing the postal code.
      * @returns {PostalCode | undefined} A postal code if valid, undefined if empty.
